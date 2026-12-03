@@ -13,21 +13,20 @@ import authinticationMiddleware from "../middlewares/authinticationMiddleware.js
 const router= Router();
 
 // Protect all pet routes
-router.use(authinticationMiddleware);
 
 // Add Pet
-router.post("/", addPet);
+router.post("/", authinticationMiddleware,addPet);
 
 // Get All Pets
-router.get("/", getAllPets);
+router.get("/", authinticationMiddleware,getAllPets);
 
 // Get Pet By ID
-router.get("/:id", getPetById);
+router.get("/:id", authinticationMiddleware,getPetById);
 
 // Update Pet
-router.put("/:id", updatePet);
+router.put("/:id", authinticationMiddleware,updatePet);
 
 // Delete Pet
-router.delete("/:id", deletePet);
+router.delete("/:id", authinticationMiddleware,deletePet);
 
 export default router;
