@@ -1,7 +1,7 @@
 import Pet from "../models/pet.js";
 
 // 1. Add New Pet
-export const addPet = async (req, res, next) => {
+export const addPet= async (req, res, next) => {
   try {
     const { name, age, gender, color } = req.body;
 
@@ -25,7 +25,7 @@ export const addPet = async (req, res, next) => {
 // 2. Get All Pets Of Logged-in Owner
 export const getAllPets = async (req, res, next) => {
   try {
-    const pets = await Pet.find({
+    const pets= await Pet.find({
       owner: req.owner._id,
     });
 
@@ -41,9 +41,9 @@ export const getAllPets = async (req, res, next) => {
 // 3. Get Pet By ID
 export const getPetById = async (req, res, next) => {
   try {
-    const { id } = req.params;
+    const { id }= req.params;
 
-    const pet = await Pet.findOne({
+    const pet= await Pet.findOne({
       _id: id,
       owner: req.owner._id,
     });
@@ -65,10 +65,10 @@ export const getPetById = async (req, res, next) => {
 // 4. Update Pet
 export const updatePet = async (req, res, next) => {
   try {
-    const { id } = req.params;
+    const { id }= req.params;
     const { name, age, gender, color } = req.body;
 
-    const pet = await Pet.findOneAndUpdate(
+    const pet= await Pet.findOneAndUpdate(
       {
         _id: id,
         owner: req.owner._id,
@@ -103,9 +103,9 @@ export const updatePet = async (req, res, next) => {
 // 5. Delete Pet
 export const deletePet = async (req, res, next) => {
   try {
-    const { id } = req.params;
+    const { id }= req.params;
 
-    const pet = await Pet.findOneAndDelete({
+    const pet= await Pet.findOneAndDelete({
       _id: id,
       owner: req.owner._id,
     });

@@ -6,12 +6,12 @@ export const ownerLogin= async (req,res,next) => {
         const {username,password}= req.body
         const owner= await Owner.findOne({username})
         if (!owner) {
-            next("Wrong username or password")
+            return next("Wrong username or password")
         }
 
-        const isMatched= await Owner.comparePassword(password)
+        const isMatched= await owner.comparePassword(password)
         if (!isMatched) {
-            next("Wrong username or password")
+            return next("Wrong username or password")
         }
 
         const accessToken= await jwt.sign(

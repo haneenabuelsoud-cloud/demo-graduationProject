@@ -1,6 +1,6 @@
 import { Schema, model } from "mongoose";
 
-const petSchema = new Schema(
+const petSchema= new Schema(
   {
     name: {
       type: String,

@@ -10,7 +10,7 @@ import {
 
 import authinticationMiddleware from "../middlewares/authinticationMiddleware.js";
 
-const router = Router();
+const router= Router();
 
 // Protect all pet routes
 router.use(authinticationMiddleware);
