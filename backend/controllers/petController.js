@@ -3,13 +3,14 @@ import Pet from "../models/pet.js";
 // 1. Add New Pet
 export const addPet= async (req, res, next) => {
   try {
-    const { name, age, gender, color } = req.body;
+    const { name, age, gender, type, seed } = req.body;
 
     const pet = await Pet.create({
       name,
       age,
       gender,
-      color,
+      type,
+      seed,
       owner: req.owner._id,
     });
 
@@ -66,7 +67,7 @@ export const getPetById = async (req, res, next) => {
 export const updatePet = async (req, res, next) => {
   try {
     const { id }= req.params;
-    const { name, age, gender, color } = req.body;
+    const { name, age, gender, type, seed } = req.body;
 
     const pet= await Pet.findOneAndUpdate(
       {
@@ -77,7 +78,8 @@ export const updatePet = async (req, res, next) => {
         name,
         age,
         gender,
-        color,
+        type,
+        seed
       },
       {
         new: true,

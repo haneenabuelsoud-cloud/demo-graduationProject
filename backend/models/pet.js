@@ -4,23 +4,29 @@ const petSchema= new Schema(
   {
     name: {
       type: String,
-      required: [true, "Pet name is required"],
+      minlength: [3 , "Name must not be less than 3 characters"] ,
+      maxlength: [25 , "Name must not be greatee than 25 characters"],
     },
 
     age: {
-      type: Number,
+      type: String,
       required: [true, "Pet age is required"],
-      min: [0, "Age cannot be negative"],
+      match: [/^([1-9]\d*) (year|years|month|months|week|weeks|day|days)$/i, "age must be greater than 0 and like 2 years"],
     },
 
     gender: {
       type: String,
       required: [true, "Pet gender is required"],
+      enum: ["Male","Female","Unknown"]
     },
 
-    color: {
+    type: {
       type: String,
-      required: [true, "Pet color is required"],
+      required: [true, "Pet type is required"],
+    },
+
+    seed: {
+      type: String
     },
 
     owner: {
